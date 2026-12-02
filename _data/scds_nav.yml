@@ -6,7 +6,7 @@ items:
   - title: Who We Are          # has "children" → becomes a dropdown
     children:
       - { title: Our Team, url: https://scds.ca/our-team/ }
-      - { title: Vision, Mission, Values, url: https://scds.ca/vision-mission-values/ }
+      - { title: "Vision, Mission, Values", url: https://scds.ca/vision-mission-values/ }
       - { title: Advisory Committee, url: https://scds.ca/advisory-committee/ }
   - title: Resources
     children:

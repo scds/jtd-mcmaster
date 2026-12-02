@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const topNav = document.querySelector(".top-navigation");
+  const topNav = document.querySelector(".scds-header");
   const sidebar = document.querySelector(".side-bar");
 
   if (!topNav || !sidebar) return;
