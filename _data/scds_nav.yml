@@ -1,0 +1,25 @@
+logo: https://scds.ca/wp-content/uploads/sites/178/2025/05/White-Logo-Transparent-Background.png
+logo_alt: Sherman Centre for Digital Scholarship
+logo_url: https://scds.ca/
+
+items:
+  - title: Who We Are          # has "children" → becomes a dropdown
+    children:
+      - { title: Our Team, url: https://scds.ca/our-team/ }
+      - { title: Vision, Mission, Values, url: https://scds.ca/vision-mission-values/ }
+      - { title: Advisory Committee, url: https://scds.ca/advisory-committee/ }
+  - title: Resources
+    children:
+      - { title: Areas of Support, url: https://scds.ca/support }
+      - { title: Grant & Project Support, url: https://scds.ca/grant-support/ }
+      - { title: Online Learning, url: https://scds.ca/searchable-online-learning/ }
+      - { title: Newsletter Archive, url: https://scds.ca/newsletter-archive/ }
+  - title: Events
+    children:
+      - { title: Events Calendar, url: https://scds.ca/events }
+      - { title: Certificate Program, url: https://scds.ca/certificate-program }
+      - { title: Code of Conduct for SCDS Events, url: https://scds.ca/code-of-conduct/ }
+      - { title: Newsletter Archive, url: https://scds.ca/newsletter-archive/ }
+  - { title: Graduate Residency, url: https://scds.ca/graduate-residency/ }   # no children → plain link
+  - { title: Blog, url: https://scds.ca/blog/ }
+  - { title: Contact, url: https://scds.ca/contact/ }

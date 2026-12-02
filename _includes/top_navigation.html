@@ -1,20 +1,43 @@
-<nav class="top-navigation" aria-label="Primary navigation">
-  <ul class="top-navigation-list">
-    
-    {% assign top_level_pages = site.html_pages
-      | where_exp: "item", "item.title != nil"
-      | where_exp: "item", "item.parent == nil"
-      | where_exp: "item", "item.nav_exclude != true" %}
+<header class="scds-header">
+  <div class="scds-header-inner">
+    <a class="scds-logo" href="{{ site.data.scds_nav.logo_url }}">
+      <img src="{{ site.data.scds_nav.logo }}" alt="{{ site.data.scds_nav.logo_alt }}">
+    </a>
 
-    {% include sorted_pages.html pages=top_level_pages %}
+    <button class="scds-menu-toggle" aria-expanded="false" aria-controls="scds-nav"
+            onclick="var n=document.getElementById('scds-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+      Menu
+    </button>
 
-    {% for nav_page in sorted_pages %}
-      <li class="top-navigation-item">
-        <a href="{{ nav_page.url | relative_url }}"
-           {% if page.url == nav_page.url %}aria-current="page"{% endif %}>
-          {{ nav_page.title }}
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-</nav>
+    <nav id="scds-nav" class="scds-nav" aria-label="Primary navigation">
+      <ul class="scds-nav-list">
+        {% for item in site.data.scds_nav.items %}
+          {% if item.children %}
+            <li class="scds-nav-item has-dropdown">
+              <button class="scds-nav-link" aria-haspopup="true" aria-expanded="false"
+                      onclick="var li=this.parentNode;var o=li.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+                {{ item.title }}
+                <svg class="scds-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <ul class="scds-dropdown">
+                {% for child in item.children %}
+                  <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                {% endfor %}
+              </ul>
+            </li>
+          {% else %}
+            <li class="scds-nav-item">
+              <a class="scds-nav-link" href="{{ item.url }}">{{ item.title }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+        <li class="scds-nav-item">
+          <button class="scds-nav-link"
+                  onclick="var s=document.getElementById('search-input');if(s){s.focus();s.scrollIntoView({block:'center'});}">
+            Search
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
