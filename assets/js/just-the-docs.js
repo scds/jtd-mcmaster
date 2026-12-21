@@ -467,7 +467,8 @@ function scrollNav() {
   const targetLink = siteNav.querySelector('a[href="' + href + '"], a[href="' + href + '/"]');
   if(targetLink){
     const rect = targetLink.getBoundingClientRect();
-    siteNav.scrollBy(0, rect.top - 3*rect.height);
+    const navTop = siteNav.getBoundingClientRect().top;
+    siteNav.scrollBy(0, rect.top - navTop - 3*rect.height);
   }
 }
 
