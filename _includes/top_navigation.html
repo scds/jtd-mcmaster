@@ -1,0 +1,112 @@
+{% comment %}
+<header class="scds-header">
+  <div class="scds-header-inner">
+    <a class="scds-logo" href="{{ site.data.scds_nav.logo_url }}">
+      <img src="{{ site.data.scds_nav.logo }}" alt="{{ site.data.scds_nav.logo_alt }}">
+    </a>
+
+    <button class="scds-menu-toggle" aria-expanded="false" aria-controls="scds-nav"
+            onclick="var n=document.getElementById('scds-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+      Menu
+    </button>
+
+    <nav id="scds-nav" class="scds-nav" aria-label="Primary navigation">
+      <ul class="scds-nav-list">
+        {% for item in site.data.scds_nav.items %}
+          {% if item.children %}
+            <li class="scds-nav-item has-dropdown">
+              <button class="scds-nav-link" aria-haspopup="true" aria-expanded="false"
+                      onclick="var li=this.parentNode;var o=li.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+                {{ item.title }}
+                <svg class="scds-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <ul class="scds-dropdown">
+                {% for child in item.children %}
+                  <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                {% endfor %}
+              </ul>
+            </li>
+          {% else %}
+            <li class="scds-nav-item">
+              <a class="scds-nav-link" href="{{ item.url }}">{{ item.title }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+        {% comment %}
+        <li class="scds-nav-item">
+          <button class="scds-nav-link"
+                  onclick="var s=document.getElementById('search-input');if(s){s.focus();s.scrollIntoView({block:'center'});}">
+            Search
+          </button>
+        </li>
+        {% endcomment %}
+      </ul>
+    </nav>
+  </div>
+</header>
+{% endcomment %}
+
+
+<header class="scds-header">
+  <div class="scds-header-inner">
+    <a class="scds-logo" href="https://scds.ca/">
+      <img src="https://scds.ca/wp-content/uploads/sites/178/2025/05/White-Logo-Transparent-Background.png" alt="Sherman Centre for Digital Scholarship">
+    </a>
+
+    <button class="scds-menu-toggle" aria-expanded="false" aria-controls="scds-nav"
+            onclick="var n=document.getElementById('scds-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+      Menu
+    </button>
+
+    <nav id="scds-nav" class="scds-nav" aria-label="Primary navigation">
+      <ul class="scds-nav-list">
+
+        <li class="scds-nav-item has-dropdown">
+          <button class="scds-nav-link" aria-haspopup="true" aria-expanded="false"
+                  onclick="var li=this.parentNode;var o=li.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            Who We Are
+            <svg class="scds-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <ul class="scds-dropdown">
+            <li><a href="https://scds.ca/our-team/">Our Team</a></li>
+            <li><a href="https://scds.ca/vision-mission-values/">Vision, Mission, Values</a></li>
+            <li><a href="https://scds.ca/advisory-committee/">Advisory Committee</a></li>
+          </ul>
+        </li>
+
+        <li class="scds-nav-item has-dropdown">
+          <button class="scds-nav-link" aria-haspopup="true" aria-expanded="false"
+                  onclick="var li=this.parentNode;var o=li.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            Resources
+            <svg class="scds-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <ul class="scds-dropdown">
+            <li><a href="https://scds.ca/support">Areas of Support</a></li>
+            <li><a href="https://scds.ca/grant-support/">Grant &amp; Project Support</a></li>
+            <li><a href="https://scds.ca/searchable-online-learning/">Online Learning</a></li>
+            <li><a href="https://scds.ca/newsletter-archive/">Newsletter Archive</a></li>
+          </ul>
+        </li>
+
+        <li class="scds-nav-item has-dropdown">
+          <button class="scds-nav-link" aria-haspopup="true" aria-expanded="false"
+                  onclick="var li=this.parentNode;var o=li.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            Events
+            <svg class="scds-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <ul class="scds-dropdown">
+            <li><a href="https://scds.ca/events">Events Calendar</a></li>
+            <li><a href="https://scds.ca/certificate-program">Certificate Program</a></li>
+            <li><a href="https://scds.ca/code-of-conduct/">Code of Conduct for SCDS Events</a></li>
+            <li><a href="https://scds.ca/newsletter-archive/">Newsletter Archive</a></li>
+          </ul>
+        </li>
+
+        <li class="scds-nav-item"><a class="scds-nav-link" href="https://scds.ca/graduate-residency/">Graduate Residency</a></li>
+        <li class="scds-nav-item"><a class="scds-nav-link" href="https://scds.ca/blog/">Blog</a></li>
+        <li class="scds-nav-item"><a class="scds-nav-link" href="https://scds.ca/contact/">Contact</a></li>
+
+      </ul>
+    </nav>
+  </div>
+</header>

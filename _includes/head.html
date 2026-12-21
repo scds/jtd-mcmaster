@@ -1,5 +1,5 @@
 <head>
-  <meta charset="UTF08"/>
+  <meta charset="UTF-8"/>
 
   <!-- Cache control can't be changed on GitHub Pages as of August 2023, it's forcibly set to max-age:600 -->
   <meta http-equiv="Cache-control" content="no-cache">
@@ -14,7 +14,7 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
+      
       {% for ga_property in ga_tracking_ids %}
         gtag('config', '{{ ga_property }}'{% unless site.ga_tracking_anonymize_ip == nil %}, { 'anonymize_ip': true }{% endunless %});
       {% endfor %}

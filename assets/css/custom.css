@@ -1,0 +1,190 @@
+/* SCDS-inspired colour palette */
+:root {
+  --scds-burgundy: #7A003C;
+  --scds-light: #F5F5F5;
+  --scds-text: #333333;
+}
+
+/* SCDS header */
+.scds-header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 6vw;
+  background-color: var(--scds-burgundy);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.101), 1.25rem);
+  line-height: 1.6;
+}
+
+.scds-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 14px;
+  row-gap: 14px;
+  max-width: 2300px;
+  margin: 0 auto;
+}
+
+.scds-logo img {
+  display: block;
+  height: 85px;
+  width: auto;
+}
+
+.scds-nav-list {
+  display: flex;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scds-nav-item {
+  position: relative;
+}
+
+.scds-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  font: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.scds-nav-link:hover,
+.scds-nav-link:focus-visible {
+  background: #5e002e;
+  color: #fff;
+  text-decoration: none;
+}
+
+.scds-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 260px;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: #5e002e;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.scds-dropdown a {
+  display: block;
+  padding: 0.55rem 1.1rem;
+  color: #fff;
+  text-decoration: none;
+  background-image: none;
+}
+
+.scds-dropdown a:hover,
+.scds-dropdown a:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.has-dropdown:hover > .scds-dropdown,
+.has-dropdown:focus-within > .scds-dropdown,
+.has-dropdown.open > .scds-dropdown {
+  display: block;
+}
+
+.scds-menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  color: #fff;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .scds-menu-toggle { display: block; }
+  .scds-nav { display: none; width: 100%; }
+  .scds-nav.open { display: block; }
+  .scds-nav-list { flex-direction: column; align-items: stretch; }
+  .scds-nav-link { width: 100%; justify-content: space-between; }
+  .scds-dropdown { position: static; box-shadow: none; background: rgba(0, 0, 0, 0.15); }
+  .has-dropdown:hover > .scds-dropdown { display: none; }
+  .has-dropdown.open > .scds-dropdown { display: block; }
+}
+
+.scds-header .scds-nav-link {
+  font-size: 17.5px;
+}
+
+.scds-header .scds-dropdown a {
+  font-size: 16.5px;
+}
+
+/* Main content footer */
+.scds-footer {
+  margin-top: -2rem;
+  margin-left: -2rem;
+  margin-right: -2rem;
+  margin-bottom: -2rem;
+  padding: 1.5rem;
+  border-top: 2px solid var(--scds-burgundy);
+  color: white;
+  background-color: var(--scds-burgundy);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Footer links */
+.scds-footer a {
+  color: white;
+  text-decoration: underline;
+}
+
+.main-content .scds-footer p.github-footer-link,
+.main-content .scds-footer p.github-footer-link a,
+.main-content .scds-footer p.github-footer-link a:hover {
+  font-size: 0.675rem !important;
+  line-height: 1.5 !important;
+  font-weight: normal !important;
+}
+
+/* Account for the top navigation */
+@media (min-width: 768px) {
+  /*
+  .side-bar {
+    top: 70px;
+    height: calc(100vh - 70px);
+  */
+  
+  .main {
+    margin-top: 0px;
+  }
+}
+
+
+
+/* Sidebar footer 
+.side-bar .site-footer {
+  background-color: var(--scds-burgundy);
+  color: var(--scds-white);
+  padding: 1rem;
+  border-top: 3px solid var(--scds-burgundy);
+}
+
+.side-bar .site-footer a {
+  color: var(--scds-white);
+}*/
