@@ -468,12 +468,11 @@ function scrollNav() {
   if(targetLink){
     const rect = targetLink.getBoundingClientRect();
     const navTop = siteNav.getBoundingClientRect().top;
-    siteNav.scrollBy(0, rect.top - navTop - 3*rect.height);
+    const wanted = siteNav.scrollTop + (rect.top - navTop - 3 * rect.height);
+    const max = siteNav.scrollHeight - siteNav.clientHeight;
+    siteNav.scrollTop = Math.max(0, Math.min(wanted, max));
   }
 }
-
-//Reruns the scrollNav function to ensure all the images/links are loaded and the scroll goes to right spot
-window.addEventListener('load', scrollNav);
 
 // Document ready
 
