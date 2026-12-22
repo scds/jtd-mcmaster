@@ -472,6 +472,9 @@ function scrollNav() {
   }
 }
 
+//Reruns the scrollNav function to ensure all the images/links are loaded and the scroll goes to right spot
+window.addEventListener('load', scrollNav);
+
 // Document ready
 
 jtd.onReady(function(){
