@@ -470,7 +470,11 @@ function scrollNav() {
     const navTop = siteNav.getBoundingClientRect().top;
     const wanted = siteNav.scrollTop + (rect.top - navTop - 3 * rect.height);
     const max = siteNav.scrollHeight - siteNav.clientHeight;
-    siteNav.scrollTop = Math.max(0, Math.min(wanted, max));
+    const links = siteNav.querySelectorAll('a');
+    const lastFew = Array.from(links).slice(-3);   // the last 3 links in the nav
+    const nearEnd = lastFew.indexOf(targetLink) !== -1;
+
+    siteNav.scrollTop = nearEnd ? max : Math.max(0, Math.min(wanted, max));
   }
 }
 
